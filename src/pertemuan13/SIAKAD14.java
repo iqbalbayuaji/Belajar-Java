@@ -5,7 +5,12 @@ import java.util.Scanner;
 public class SIAKAD14 {
     public static void main(String[] args) {
         Scanner iqbal = new Scanner(System.in);
-        int[][] nilai = new int[4][3];
+        System.out.print("Masukan Jumlah Mahasiswa : ");
+        int jmlSiswa = iqbal.nextInt();
+        System.out.print("Masukan Jumlah Mata Kuliah : ");
+        int jmlMatkul = iqbal.nextInt();
+
+        int[][] nilai = new int[jmlSiswa][jmlMatkul];
 
         for (int i = 0; i < nilai.length; i++) {
             System.out.println("Input Nilai Mahasiswa ke-"+(i+1));
