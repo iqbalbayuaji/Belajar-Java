@@ -27,11 +27,21 @@ public class BioskopWithScanner14 {
                 
                 System.out.print("Masukkan nama: ");
                 nama = iqbal.nextLine(); 
-                System.out.print("Masukkan baris: ");
-                baris = iqbal.nextInt(); 
-                System.out.print("Masukkan kolom: ");
-                kolom = iqbal.nextInt();
-                iqbal.nextLine();
+                
+                while (true) {
+                    System.out.print("Masukkan baris: ");
+                    baris = iqbal.nextInt(); 
+                    System.out.print("Masukkan kolom: ");
+                    kolom = iqbal.nextInt();
+                    iqbal.nextLine();
+    
+                    if (baris < 1 || baris > penonton.length || kolom < 1 || kolom > penonton[0].length) {
+                            System.out.println("Nomor baris atau kolom tidak tersedia! Silakan masukkan kembali.");
+                        } else {
+                            penonton[baris - 1][kolom - 1] = nama;
+                            break;
+                    }
+                }
         
                 penonton[baris - 1][kolom - 1] = nama;
                 System.out.print("Input penonton lainnya? (y/n): ");
@@ -54,7 +64,7 @@ public class BioskopWithScanner14 {
         } else if (selector == 3) {
             System.out.println("Program Selesai");
             break;
-            
+
         } else {
             System.out.println("Input tidak valid");
         }
