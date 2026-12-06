@@ -6,27 +6,32 @@ public class Kafe14 {
     public static void main(String[] args) {
         Scanner iqbal = new Scanner(System.in);
         
-        System.out.print("Masukan nama pelanggan : ");
-        String nama = iqbal.nextLine();
+        Menu("Andi", true);
 
-        System.out.print("Apakah pelanggan member : ");
-        boolean member = iqbal.nextBoolean();
+        System.out.print("\nMasukan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = iqbal.nextInt();
 
-        System.out.print("Masukan jam kunjungan : ");
-        int jam = iqbal.nextInt();
+        System.out.print("Masukan jumlah item yang ingin dipesan: ");
+        int banyakItem = iqbal.nextInt();
 
-        Menu(nama, member, jam);
+        int totalBayar = hitungTotalHarga14(pilihanMenu, banyakItem);
+
+        System.out.println("Total harga untuk pesanan Anda: " + totalBayar);
+
     }
 
-    public static void Menu(String namaPelanggan, boolean isMember, int jamKunjung) {
+    public static int hitungTotalHarga14(int pilihanMenu, int banyakItem) {
+        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+
+        int hargatotal = hargaItems[pilihanMenu - 1] * banyakItem;
+        return hargatotal;
+    }
+
+    public static void Menu(String namaPelanggan, boolean isMember) {
         System.out.println("Selamat Datang, " + namaPelanggan + "! ");
 
         if (isMember) {
             System.out.println("Anda adalah member, dapatkan diskon 10% untuk setiap pembelian! ");
-        }
-
-        if (jamKunjung >= 14 && jamKunjung <= 16) {
-            System.out.println("Happy Hour! Diskon 20% untuk semua minuman");
         }
 
         System.out.println("===== MENU RESTO CAFE =====");
@@ -39,4 +44,5 @@ public class Kafe14 {
         System.out.println("==========================");
         System.out.println("Silahkan Pilih Menu yang Anda Inginkan");
     }
+
 }
