@@ -9,7 +9,13 @@ public class Kafe14 {
         int totalHargaKeseluruhan = 0;
         boolean isNext;
 
-        Menu("Andi", true);
+        System.out.print("Masukan Nama : ");
+        String nama = iqbal.nextLine();
+
+        System.out.print("Apakah Anda member : ");
+        boolean isMember= iqbal.nextBoolean();
+
+        Menu(nama, isMember);
 
         while (true) {
             System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
@@ -28,12 +34,21 @@ public class Kafe14 {
 
             System.out.print("Apakah ingin memesan menu lain? (true/false): ");
             isNext = iqbal.nextBoolean();
+            iqbal.nextLine();
             if (!isNext) {
                 break;
             }
         }
 
-        System.out.println("Total harga untuk pesanan Anda: " + totalHargaKeseluruhan);
+        System.out.print("Masukkan kode promo: ");
+        String kodePromo = iqbal.nextLine();
+
+        int besarDiskon = hitungDiskon(totalHargaKeseluruhan, kodePromo, isMember);
+        int totalBayar = totalHargaKeseluruhan - besarDiskon;
+
+        System.out.println("\nTotal harga pesanan : Rp" + totalHargaKeseluruhan);
+        System.out.println("Besar diskon        : Rp" + besarDiskon);
+        System.out.println("Total yang dibayar  : Rp" + totalBayar);
 
     }
 
@@ -42,6 +57,24 @@ public class Kafe14 {
 
         int hargatotal = hargaItems[pilihanMenu - 1] * banyakItem;
         return hargatotal;
+    }
+
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        int diskonPromo = 0;
+        if (kodePromo.equalsIgnoreCase("DISKON50")) {
+            diskonPromo = total * 50 / 100;
+        } else if (kodePromo.equalsIgnoreCase("DISKON30")) {
+            diskonPromo = total * 30 / 100;
+        } else {
+            System.out.println("Kode promo invalid");
+        }
+
+        int diskonMember = 0;
+        if (isMember) {
+            diskonMember = total * 10 / 100;
+        }
+
+        return diskonPromo + diskonMember;
     }
 
     public static void Menu(String namaPelanggan, boolean isMember) {
