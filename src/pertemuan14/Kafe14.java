@@ -6,17 +6,34 @@ public class Kafe14 {
     public static void main(String[] args) {
         Scanner iqbal = new Scanner(System.in);
         
+        int totalHargaKeseluruhan = 0;
+        boolean isNext;
+
         Menu("Andi", true);
 
-        System.out.print("\nMasukan nomor menu yang ingin Anda pesan: ");
-        int pilihanMenu = iqbal.nextInt();
+        while (true) {
+            System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+            int pilihanMenu = iqbal.nextInt();
 
-        System.out.print("Masukan jumlah item yang ingin dipesan: ");
-        int banyakItem = iqbal.nextInt();
+            if (pilihanMenu < 1 || pilihanMenu > 6) {
+                System.out.println("Menu tidak tersedia");
+                continue;
+            }
 
-        int totalBayar = hitungTotalHarga14(pilihanMenu, banyakItem);
+            System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+            int banyakItem = iqbal.nextInt();
+            iqbal.nextLine();
 
-        System.out.println("Total harga untuk pesanan Anda: " + totalBayar);
+            totalHargaKeseluruhan += hitungTotalHarga14(pilihanMenu, banyakItem);
+
+            System.out.print("Apakah ingin memesan menu lain? (true/false): ");
+            isNext = iqbal.nextBoolean();
+            if (!isNext) {
+                break;
+            }
+        }
+
+        System.out.println("Total harga untuk pesanan Anda: " + totalHargaKeseluruhan);
 
     }
 
