@@ -15,13 +15,14 @@ public class HitungBalok14 {
         System.out.print("Masukan Tinggi: ");
         t = iqbal.nextInt();
         
-        L = p * l;
-        System.out.println("Luas persegi panjang adalah" + L);
+        L = hitungLuas(p, l);
+        System.out.println("Luas persegi panjang adalah: " + L);
 
-        vol = p * l * t;
+        vol = hitungVolume(t, L, l);
         System.out.println("Volume Balok: " + vol);
     }
 
+    
     static int hitungLuas(int pjg, int lb) {
         int luas = pjg * lb;
         return luas;
